@@ -20,7 +20,7 @@ int main(int agrc, char *agrv[] ){
 	}
 
 	FILE * file = fopen(agrv[1], "rb");
-	unsigned long long c;
+	long long c;
 	unsigned long long summ = 1;
 	unsigned int pos = 0;
 
@@ -33,5 +33,5 @@ int main(int agrc, char *agrv[] ){
 		}
 	}
 
-	printf("%llx\n", summ);
+	printf("%016llx\n", summ);
 }

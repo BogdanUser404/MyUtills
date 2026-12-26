@@ -31,7 +31,7 @@ int main(int agrc, char *agrv[] ){
 	if (file){
 		while ((c=getc(file))!= EOF){
 			unsigned int s = pos & 63;
-			summ = ~(((summ << s) | (summ >> ((64 - s) & 63))) ^ (summ + 2));
+			summ = ~((((summ << s) | (summ >> ((64 - s) & 63)))+c) ^ (summ + 2)) & 0xffffffffffffffff;
 			pos++;
 		}
 	}

@@ -59,4 +59,5 @@ int main(int agrc, char * agrv[]){
 			}
 		}
 	}
+	printf("\n");
 }

@@ -11,7 +11,7 @@ chmod +x build.sh
 ./build.sh 
 ``` 
 ## Install: 
-```
+```sh
 chmod +x install.sh 
 ./install.sh 
 ```

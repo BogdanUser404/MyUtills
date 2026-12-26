@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#define PI 0x243f6a8885a308d3ULL
 
 int main(int agrc, char *agrv[] ){
 	if (agrc < 2){
@@ -17,10 +18,6 @@ int main(int agrc, char *agrv[] ){
 		printf("Simple checksumm: v0.1 \n (C) Bogdan Yachmenev 2026 \n License GPLv3 \n");
 		return 0;
 	}
-	if (agrc < 2){
-		printf("Unknow agrument \n");
-	}
-
 
 	FILE * file = fopen(agrv[1], "rb");
 	unsigned long long c;
@@ -31,7 +28,7 @@ int main(int agrc, char *agrv[] ){
 	if (file){
 		while ((c=getc(file))!= EOF){
 			unsigned int s = pos & 63;
-			summ = ~((((summ << s) | (summ >> ((64 - s) & 63)))+c) ^ (summ + 2)) & 0xffffffffffffffff;
+			summ = ~((((summ << s) | (summ >> ((64 - s) & 63)))+c) ^ (((summ + 2) ^ PI))) & 0xffffffffffffffff;
 			pos++;
 		}
 	}

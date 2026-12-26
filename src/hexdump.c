@@ -25,7 +25,7 @@ int main(int agrc, char * agrv[]){
 			prefix = 1;
 		}
 		else{
-			sprintf(stderr, "Unknow argument");
+			fprintf(stderr, "Unknow argument");
 			return 1;
 		}
 	}
